@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Candlestick Pattern Recognition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+canvas{
+background:white;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Candlestick Pattern Recognition</h2>
+
+<button onclick="generateData()">Generate Market Data</button>
+
+<br><br>
+
+<label>
+<input type="checkbox" checked onchange="togglePattern('doji')"> Doji
+</label>
+
+<label>
+<input type="checkbox" checked onchange="togglePattern('hammer')"> Hammer
+</label>
+
+<label>
+<input type="checkbox" checked onchange="togglePattern('engulfing')"> Engulfing
+</label>
+
+<br><br>
+
+<canvas id="chart" width="900" height="400"></canvas>
+
+<script src="chart.js"></script>
+
+</body>
+
+</html>

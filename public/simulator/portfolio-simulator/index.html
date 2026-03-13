@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Portfolio Simulator</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+margin:0;
+padding:20px;
+}
+
+/* container for layout */
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+/* controls section */
+.controls{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/* buttons */
+button{
+padding:10px 15px;
+cursor:pointer;
+border:none;
+border-radius:5px;
+}
+
+/* inputs */
+input,select{
+padding:8px;
+font-size:14px;
+}
+
+/* responsive table wrapper */
+.table-container{
+overflow-x:auto;
+margin-top:20px;
+}
+
+/* table */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+td,th{
+padding:10px;
+border:1px solid white;
+}
+
+/* responsive chart */
+canvas{
+background:white;
+margin-top:20px;
+width:100% !important;
+max-width:600px;
+height:auto !important;
+}
+
+/* mobile layout */
+@media (max-width:768px){
+
+.controls{
+flex-direction:column;
+align-items:center;
+}
+
+input,select,button{
+width:90%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Portfolio Simulator</h2>
+
+<button onclick="generateMarket()">Generate Market Prices</button>
+
+<div class="controls">
+
+<select id="stock">
+<option value="AAPL">AAPL</option>
+<option value="TSLA">TSLA</option>
+<option value="GOOG">GOOG</option>
+</select>
+
+<input type="number" id="qty" placeholder="Quantity">
+
+<button onclick="buyStock()">Buy</button>
+<button onclick="sellStock()">Sell</button>
+
+</div>
+
+<h3 id="portfolioValue">Portfolio Value: 0</h3>
+<h3 id="profitLoss">Profit/Loss: 0</h3>
+
+<h3>Holdings</h3>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+<tr>
+<th>Stock</th>
+<th>Quantity</th>
+<th>Cost Basis</th>
+<th>Current Price</th>
+<th>P/L</th>
+</tr>
+</thead>
+
+<tbody id="holdings"></tbody>
+
+</table>
+
+</div>
+
+<h3>Asset Allocation</h3>
+
+<canvas id="allocationChart"></canvas>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+<script src="portfolio.js"></script>
+
+</body>
+</html>
